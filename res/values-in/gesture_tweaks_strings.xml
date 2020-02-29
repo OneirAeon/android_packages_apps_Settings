@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Custom actions -->
+    <string name="action_nothing">Tidak ada aksi</string>
+    <string name="action_menu">Menu</string>
+    <string name="action_app_switch">Aplikasi terbaru</string>
+    <string name="action_forward">Maju</string>
+    <string name="action_voice_search">Pencarian suara</string>
+    <string name="action_launch_camera">Kamera</string>
+    <string name="action_flashlight">Senter</string>
+    <string name="action_clear_notifications">Hapus semua notifikasi</string>
+    <string name="action_volume_panel">Panel volume</string>
+    <string name="action_screen_off">Matikan layar</string>
+    <string name="action_notifications">Panel notifikasi</string>
+    <string name="action_screenshot">Tangkapan layar</string>
+    <string name="action_qs_panel">Panel Pengaturan Cepat</string>
+    <string name="action_app_action">Aplikasi</string>
+    <string name="action_ringer_modes">Mode dering</string>
+    <string name="kill_app">Tutup paksa aplikasi</string>
+    <string name="recent_app_toggle">Beralih ke aplikasi terakhir</string>
+    <string name="show_powermenu">Menu daya</string>
+    <string name="partial_screenshot">Tangkapan layar sebagian</string>
+
+    <!-- Long swipe gestures -->
+    <string name="navbar_gesture_tweaks_pref_title">Opsi gestur lanjutan</string>
+    <string name="navbar_gesture_tweaks_pref_summary">Sesuaikan gestur usap panjang dan aksi kustom</string>
+    <string name="swipe_app_select_summary">Pilih aplikasi yang akan dibuka dengan gestur usap</string>
+    <string name="left_swipe_actions_title">Aksi usap panjang kiri</string>
+    <string name="left_swipe_app_action_title">Pilih aplikasi usap panjang kiri</string>
+    <string name="right_swipe_actions_title">Aksi usap panjang kanan</string>
+    <string name="right_swipe_app_action_title">Pilih aplikasi usap panjang kanan</string>
+    <string name="left_vertical_swipe_actions_title">Aksi usap-L vertikal kiri</string>
+    <string name="left_vertical_swipe_app_action_title">Pilih aplikasi usap-L kiri</string>
+    <string name="right_vertical_swipe_actions_title">Aksi usap-L vertikal kanan</string>
+    <string name="right_vertical_swipe_app_action_title">Pilih aplikasi usap-L kanan</string>
+    <string name="gesture_nav_tweaks_footer_info">Untuk memilih aktivitas aplikasi tertentu, tekan lama aplikasi mana saja di pemilih aplikasi.\n\nSaat peluncur ditampilkan, lakukan usapan di area paling bawah layar untuk memicu aksi.</string>
+    <string name="back_swipe_extended_title">Aksi usap panjang (Extended swipe)</string>
+    <string name="back_swipe_extended_summary">Picu aksi saat usapan melebar (lebih dari setengah lebar layar), atau usap bentuk L (cukup panjang secara vertikal)</string>
+</resources>
