@@ -55,6 +55,14 @@
             android:fragment="com.android.settings.accessibility.ToggleReduceBrightColorsPreferenceFragment"
             settings:controller="com.android.settings.accessibility.ReduceBrightColorsPreferenceController"/>
 
+        <com.android.settingslib.PrimarySwitchPreference
+            android:fragment="com.android.settings.display.HdrBrightnessSettings"
+            android:key="hdr_preference"
+            android:persistent="false"
+            android:title="@string/hdr_brightness_title"
+            settings:keywords="@string/keywords_display_hdr_brightness"
+            settings:controller="com.android.settings.display.HdrBrightnessPreferenceController"/>
+
     </PreferenceCategory>
 
     <PreferenceCategory

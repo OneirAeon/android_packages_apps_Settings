@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (C) 2025 The Android Open Source Project
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- HDR brightness screen, setting option name to control HDR brightness [CHAR LIMIT=60] -->
+    <string name="hdr_brightness_title">Enhanced HDR brightness</string>
+    <!-- Title for HDR brightness main switch. [CHAR LIMIT=50] -->
+    <string name="hdr_brightness_main_switch_title">Use enhanced HDR brightness</string>
+    <!-- HDR brightness screen, summary of the feature. [CHAR LIMIT=NONE] -->
+    <string name="hdr_brightness_text">Brighten and expand the color range and clarity in High Dynamic Range (HDR) images and videos. HDR content will appear brighter.</string>
+    <!-- HDR brightness screen, setting the brightness level. [CHAR LIMIT=30] -->
+    <string name="hdr_brightness_level_title">Intensity</string>
+    <!-- HDR brightness screen, slider content description. [CHAR LIMIT=NONE] -->
+    <string name="hdr_brightness_slider_description">Enhanced HDR brightness intensity</string>
+    <!-- Brightness intensity slider start label. [CHAR LIMIT=30] -->
+    <string name="brightness_intensity_start_label">Dimmer</string>
+    <!-- Brightness intensity slider end label. [CHAR LIMIT=30] -->
+    <string name="brightness_intensity_end_label">Brighter</string>
+    <!-- HDR brightness screen, image label. [CHAR LIMIT=30] -->
+    <string name="hdr_brightness_standard_image_label">Standard image</string>
+    <!-- HDR brightness screen, image label. [CHAR LIMIT=30] -->
+    <string name="hdr_brightness_hdr_image_label">HDR image</string>
+    <!-- HDR brightness screen warning. -->
+    <string name="hdr_brightness_warning">This setting only affects images and videos that support High Dynamic Range (HDR).</string>
+    <!-- Search keywords for HDR brightness settings [CHAR LIMIT=NONE] -->
+    <string name="keywords_display_hdr_brightness">hdr, brightness, high dynamic range, brighten, brighter</string>
+</resources>
