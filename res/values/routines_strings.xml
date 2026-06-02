@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2025-2026 AxionOS
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="routines_title">Routines</string>
+    <string name="routines_summary">Automate device actions based on triggers and conditions</string>
+    <string name="routines">Routines</string>
+    <string name="routines_above">Above</string>
+    <string name="routines_actions">Actions</string>
+    <string name="routines_add_action">Add action</string>
+    <string name="routines_add_condition">Add condition</string>
+    <string name="routines_add_trigger">Add trigger</string>
+    <string name="routines_app_close">App Close</string>
+    <string name="routines_app_launch">App Launch</string>
+    <string name="routines_backup_restore">Backup &amp; restore</string>
+    <string name="routines_battery_level">Battery Level</string>
+    <string name="routines_battery_range">Battery Range</string>
+    <string name="routines_below">Below</string>
+    <string name="routines_block">Block</string>
+    <string name="routines_bluetooth">Bluetooth</string>
+    <string name="routines_bluetooth_connected">Bluetooth Connected</string>
+    <string name="routines_body_hint">Request body (optional)</string>
+    <string name="routines_broadcast_hint">Intent action (e.g. android.intent.action.MAIN)</string>
+    <string name="routines_captive_portal">Captive Portal</string>
+    <string name="routines_charging">Charging</string>
+    <string name="routines_charging_starts">Charging starts</string>
+    <string name="routines_charging_stops">Charging stops</string>
+    <string name="routines_cidr_hint">CIDR (e.g. 192.168.1.0/24)</string>
+    <string name="routines_conditions">Conditions</string>
+    <string name="routines_connected">Connected</string>
+    <string name="routines_create">Create Routine</string>
+    <string name="routines_day_of_week">Days of Week</string>
+    <string name="routines_delay">Delay</string>
+    <string name="routines_delete_message">This routine will be permanently removed.</string>
+    <string name="routines_delete_title">Delete routine?</string>
+    <string name="routines_device_hint">Device address (optional)</string>
+    <string name="routines_duplicate">Duplicate routine</string>
+    <string name="routines_duplicate_name">%1$s copy</string>
+    <string name="routines_edit">Edit Routine</string>
+    <string name="routines_enabled">Enable Routines</string>
+    <string name="routines_enabled_summary">Allow routines to run automatically</string>
+    <string name="routines_end_time">End Time</string>
+    <string name="routines_export">Export routines</string>
+    <string name="routines_export_empty_summary">Create a routine before exporting a backup</string>
+    <string name="routines_export_failed">Unable to export routines</string>
+    <string name="routines_export_summary">Save current routines to a JSON backup</string>
+    <string name="routines_feature_active">Feature Active</string>
+    <string name="routines_feature_state">Feature State</string>
+    <string name="routines_headphones">Headphones</string>
+    <string name="routines_headphones_connected">Headphones connected</string>
+    <string name="routines_headphones_disconnected">Headphones disconnected</string>
+    <string name="routines_http_ignore_ssl">Ignore SSL certificate errors</string>
+    <string name="routines_http_request">HTTP Request</string>
+    <string name="routines_http_require_validated">Require validated internet</string>
+    <string name="routines_http_require_validated_summary">Disable to allow sign-in to captive portals</string>
+    <string name="routines_import">Import routines</string>
+    <string name="routines_import_failed">Unable to import routines</string>
+    <string name="routines_import_summary">Restore routines from a JSON backup</string>
+    <string name="routines_incoming_call">Incoming Call</string>
+    <string name="routines_incoming_call_any_summary">Incoming call</string>
+    <string name="routines_incoming_call_numbers_summary">Incoming call from %1$s</string>
+    <string name="routines_intent_component_class">Component class (optional)</string>
+    <string name="routines_intent_component_package">Component package (optional)</string>
+    <string name="routines_intent_extras_add">Add extra</string>
+    <string name="routines_intent_extras_key">Key</string>
+    <string name="routines_intent_extras_label">Extras</string>
+    <string name="routines_intent_extras_value">Value</string>
+    <string name="routines_intent_mode_broadcast">Broadcast</string>
+    <string name="routines_intent_mode_fg_service">FG Service</string>
+    <string name="routines_intent_mode_service">Service</string>
+    <string name="routines_interval">Interval</string>
+    <string name="routines_ip_address">IP Address</string>
+    <string name="routines_ip_regex_hint">Regex (e.g. ^192\\.168\\.)</string>
+    <string name="routines_ip_use_regex">Match by regex</string>
+    <string name="routines_latitude_hint">Latitude</string>
+    <string name="routines_launch_app">Launch App</string>
+    <string name="routines_location">Location</string>
+    <string name="routines_location_enter">Enter area</string>
+    <string name="routines_location_exit">Leave area</string>
+    <string name="routines_location_near">Location Near</string>
+    <string name="routines_longitude_hint">Longitude</string>
+    <string name="routines_minutes">Minutes</string>
+    <string name="routines_move_down">Move down</string>
+    <string name="routines_move_up">Move up</string>
+    <string name="routines_name">Routine name</string>
+    <string name="routines_next">Next</string>
+    <string name="routines_nfc_disabled">NFC is disabled. Please enable it in Settings.</string>
+    <string name="routines_nfc_scan_button">Scan Tag</string>
+    <string name="routines_nfc_scanning_status">Scanning… Place your NFC Tag against the back of your phone.</string>
+    <string name="routines_nfc_tag">NFC Tag</string>
+    <string name="routines_nfc_tag_id_hint">Tag ID / UID (e.g. 04:A1:B2:C3:D4)</string>
+    <string name="routines_nfc_tag_name_hint">Tag Name (e.g. Bedside)</string>
+    <string name="routines_no_routines">No routines yet</string>
+    <string name="routines_no_routines_desc">Create your first automation routine</string>
+    <string name="routines_normal">Normal</string>
+    <string name="routines_notif_text_hint">Notification text</string>
+    <string name="routines_notif_title_hint">Notification title</string>
+    <string name="routines_optional">optional</string>
+    <string name="routines_phone_number_hint">Phone number</string>
+    <string name="routines_phone_numbers_hint">Phone numbers, separated by commas</string>
+    <string name="routines_phone_numbers_optional_summary">Leave blank to run for any caller.</string>
+    <string name="routines_play_sound">Play Sound</string>
+    <string name="routines_radius_hint">Radius (meters)</string>
+    <string name="routines_ringer_mode">Ringer Mode</string>
+    <string name="routines_schedule_hint">Set time and repeat days</string>
+    <string name="routines_screen">Screen</string>
+    <string name="routines_screen_is_off">Screen is off</string>
+    <string name="routines_screen_is_on">Screen is on</string>
+    <string name="routines_screen_off">Screen turns off</string>
+    <string name="routines_screen_on">Screen turns on</string>
+    <string name="routines_screen_on_condition">Screen On</string>
+    <string name="routines_seconds">Seconds</string>
+    <string name="routines_select_action">Select action</string>
+    <string name="routines_select_condition">Select condition</string>
+    <string name="routines_select_trigger">Select trigger</string>
+    <string name="routines_send_broadcast">Send Broadcast</string>
+    <string name="routines_send_location_sms">Send Location SMS</string>
+    <string name="routines_send_location_sms_number_summary">Send current location to %1$s</string>
+    <string name="routines_send_location_sms_summary">Reply with current location</string>
+    <string name="routines_send_location_sms_target_summary">Leave blank to reply to the triggering SMS or call.</string>
+    <string name="routines_sensor_blocked">Sensor Blocked</string>
+    <string name="routines_sensor_camera">Camera</string>
+    <string name="routines_sensor_microphone">Microphone</string>
+    <string name="routines_sensor_privacy">Sensor Privacy</string>
+    <string name="routines_set_brightness">Set Brightness</string>
+    <string name="routines_set_feature">Set Feature</string>
+    <string name="routines_set_ringer_mode">Set Ringer Mode</string>
+    <string name="routines_set_sensor_privacy">Set Sensor Privacy</string>
+    <string name="routines_set_setting">Set Setting</string>
+    <string name="routines_set_volume">Set Volume</string>
+    <string name="routines_setting_key_hint">Setting key</string>
+    <string name="routines_setting_value_hint">Setting value</string>
+    <string name="routines_show_notification">Show Notification</string>
+    <string name="routines_silent">Silent</string>
+    <string name="routines_sms_message">SMS Message</string>
+    <string name="routines_sms_message_summary">SMS contains %1$s</string>
+    <string name="routines_sms_phrase_hint">Exact phrase</string>
+    <string name="routines_sms_senders_hint">Sender phone numbers, separated by commas</string>
+    <string name="routines_sms_senders_optional_summary">Leave blank to run for any sender.</string>
+    <string name="routines_ssid_hint">WiFi network name (optional)</string>
+    <string name="routines_ssid_pattern_hint">SSID regex pattern (optional)</string>
+    <string name="routines_start_time">Start Time</string>
+    <string name="routines_stream_alarm">Alarm</string>
+    <string name="routines_stream_media">Media</string>
+    <string name="routines_stream_notification">Notification</string>
+    <string name="routines_stream_ring">Ring</string>
+    <string name="routines_stream_system">System</string>
+    <string name="routines_time_of_day">Schedule</string>
+    <string name="routines_time_range">Time Range</string>
+    <string name="routines_timeout_hint">Timeout (seconds)</string>
+    <string name="routines_toggle_feature">Toggle Feature</string>
+    <string name="routines_triggers">Triggers</string>
+    <string name="routines_unblock">Unblock</string>
+    <string name="routines_url_hint">URL</string>
+    <string name="routines_vibrate">Vibrate</string>
+    <string name="routines_volume_action_summary">%1$s volume %2$d%%</string>
+    <string name="routines_while_charging">While charging</string>
+    <string name="routines_while_not_charging">While not charging</string>
+    <string name="routines_wifi">WiFi</string>
+    <string name="routines_wifi_connected">WiFi Connected</string>
+    <string name="search">Search</string>
+</resources>
