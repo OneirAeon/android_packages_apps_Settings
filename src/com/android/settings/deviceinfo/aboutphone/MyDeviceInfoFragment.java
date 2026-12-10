@@ -212,6 +212,17 @@ public class MyDeviceInfoFragment extends DashboardFragment
     }
 
     private void initHeader() {
+        // Replaced by AboutCardPreference at the top of my_device_info.xml.
+        final LayoutPreference headerPreference =
+                getPreferenceScreen().findPreference(KEY_MY_DEVICE_INFO_HEADER);
+        if (headerPreference != null) {
+            headerPreference.setVisible(false);
+        }
+        return;
+    }
+
+    @SuppressWarnings("unused")
+    private void initHeaderLegacy() {
         // TODO: Migrate into its own controller.
         final LayoutPreference headerPreference =
                 getPreferenceScreen().findPreference(KEY_MY_DEVICE_INFO_HEADER);

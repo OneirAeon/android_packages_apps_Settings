@@ -21,6 +21,11 @@
     android:key="my_device_info_pref_screen"
     android:title="@string/about_settings">
 
+    <com.android.settings.deviceinfo.aboutphone.AboutCardPreference
+        android:key="about_device_card"
+        android:order="-2"
+        android:selectable="false"/>
+
     <com.android.settingslib.widget.LayoutPreference
         android:key="my_device_info_header"
         android:order="-1"
