@@ -36,4 +36,8 @@
     <string name="gesture_nav_tweaks_footer_info">Untuk memilih aktivitas aplikasi tertentu, tekan lama aplikasi mana saja di pemilih aplikasi.\n\nSaat peluncur ditampilkan, lakukan usapan di area paling bawah layar untuk memicu aksi.</string>
     <string name="back_swipe_extended_title">Aksi usap panjang (Extended swipe)</string>
     <string name="back_swipe_extended_summary">Picu aksi saat usapan melebar (lebih dari setengah lebar layar), atau usap bentuk L (cukup panjang secara vertikal)</string>
+
+    <!-- Circle to Search -->
+    <string name="circle_to_search_title">Circle to Search</string>
+    <string name="circle_to_search_summary">Tekan dan tahan bilah navigasi untuk mencari apa pun di layar (memerlukan aplikasi Google)</string>
 </resources>
