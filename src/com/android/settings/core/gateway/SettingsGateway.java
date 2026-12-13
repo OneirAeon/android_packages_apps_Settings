@@ -212,6 +212,9 @@ public class SettingsGateway {
      * security exception if the fragment it needs to display is not in this list.
      */
     public static final String[] ENTRY_FRAGMENTS = {
+            "com.crdroid.settings.fragments.misc.PlayIntegritySettings",
+            "com.crdroid.settings.fragments.misc.TrickyStoreSettings",
+            "com.crdroid.settings.fragments.misc.GamePropsSettings",
             AdvancedConnectedDeviceDashboardFragment.class.getName(),
             CreateShortcut.class.getName(),
             BluetoothPairingDetail.class.getName(),
