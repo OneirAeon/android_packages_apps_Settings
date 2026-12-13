@@ -214,6 +214,7 @@ public class SettingsGateway {
     public static final String[] ENTRY_FRAGMENTS = {
             "com.crdroid.settings.fragments.misc.PlayIntegritySettings",
             "com.crdroid.settings.fragments.misc.TrickyStoreSettings",
+            "com.crdroid.settings.fragments.misc.GamePropsSettings",
             AdvancedConnectedDeviceDashboardFragment.class.getName(),
             CreateShortcut.class.getName(),
             BluetoothPairingDetail.class.getName(),
