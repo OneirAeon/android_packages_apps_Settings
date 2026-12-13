@@ -172,4 +172,12 @@
     <string name="routines_wifi">WiFi</string>
     <string name="routines_wifi_connected">WiFi Connected</string>
     <string name="search">Search</string>
+    <plurals name="routines_imported_count">
+        <item quantity="one">Imported %1$d routine</item>
+        <item quantity="other">Imported %1$d routines</item>
+    </plurals>
+    <plurals name="routines_exported_count">
+        <item quantity="one">Exported %1$d routine</item>
+        <item quantity="other">Exported %1$d routines</item>
+    </plurals>
 </resources>

@@ -78,7 +78,7 @@ abstract class AppToggleListFragment : Fragment(R.layout.app_toggle_list_layout)
         setHasOptionsMenu(true)
         requireActivity().setTitle(getTitleResId())
         appBarLayout = requireActivity().findViewById(R.id.app_bar)
-        activityManager = requireContext().getSystemService(ActivityManager::class.java)
+        activityManager = requireContext().getSystemService(ActivityManager::class.java)!!
         packageManager = requireContext().packageManager
         packageList = packageManager.getInstalledPackages(PackageManager.MATCH_ANY_USER)
         userManager = UserManager.get(requireContext())
@@ -88,7 +88,7 @@ abstract class AppToggleListFragment : Fragment(R.layout.app_toggle_list_layout)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         adapter = AppListAdapter()
-        recyclerView = view.findViewById<RecyclerView>(R.id.apps_list).apply {
+        recyclerView = view.requireViewById<RecyclerView>(R.id.apps_list).apply {
             layoutManager = LinearLayoutManager(context)
             adapter = this@AppToggleListFragment.adapter
         }
@@ -192,10 +192,10 @@ abstract class AppToggleListFragment : Fragment(R.layout.app_toggle_list_layout)
     )
 
     private inner class AppListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val icon: ImageView = itemView.findViewById(R.id.icon)
-        val label: TextView = itemView.findViewById(R.id.label)
-        val packageName: TextView = itemView.findViewById(R.id.packageName)
-        val checkBox: CheckBox = itemView.findViewById(R.id.checkBox)
+        val icon: ImageView = itemView.requireViewById(R.id.icon)
+        val label: TextView = itemView.requireViewById(R.id.label)
+        val packageName: TextView = itemView.requireViewById(R.id.packageName)
+        val checkBox: CheckBox = itemView.requireViewById(R.id.checkBox)
     }
 
     private inner class AppListAdapter : ListAdapter<AppItem, AppListViewHolder>(itemCallback) {
