@@ -5281,6 +5281,17 @@
                 android:exported="true"
                 android:permission="crDroidDozeService">
         </service>
+        <receiver android:name="com.crdroid.settings.fragments.misc.PifBootReceiver"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </receiver>
+        <service android:name="com.crdroid.settings.fragments.misc.PifRefreshJobService"
+                android:exported="false"
+                android:permission="android.permission.BIND_JOB_SERVICE">
+        </service>
 
         <!-- App lock -->
         <activity android:name=".security.applock.AppLockCredentialActivity"
