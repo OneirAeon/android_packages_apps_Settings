@@ -505,7 +505,12 @@ public class Settings extends SettingsActivity {
     /** Activity for the Reset mobile network settings. */
     public static class ResetMobileNetworkSettingsActivity extends SettingsActivity { /* empty */ }
 
-    public static class crDroidSettingsLayoutActivity extends SettingsActivity {}
+    public static class crDroidSettingsLayoutActivity extends SettingsActivity {
+        @Override
+        protected boolean isToolbarEnabled() {
+            return false;
+        }
+    }
 
     public static class DevRunningServicesActivity extends SettingsActivity { /* empty */ }
 
