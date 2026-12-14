@@ -268,6 +268,14 @@
         android:title="@string/touch_sounds_title"
         android:order="-30"/>
 
+    <!-- Screenshot sound -->
+    <com.crdroid.settings.preferences.SystemSettingSwitchPreference
+        android:key="screenshot_shutter_sound"
+        android:title="@string/screenshot_shutter_sound_title"
+        android:summary="@string/screenshot_shutter_sound_summary"
+        android:defaultValue="true"
+        android:order="-29"/>
+
     <!-- Show vibrate icon in status bar -->
     <SwitchPreferenceCompat
         android:key="vibrate_icon"
