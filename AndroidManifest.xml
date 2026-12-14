@@ -5103,6 +5103,7 @@
         <activity
             android:name=".routines.RoutinesActivity"
             android:label="@string/routines_title"
+            android:theme="@style/Theme.Settings.NoActionBar"
             android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize"
             android:exported="true" />
 
