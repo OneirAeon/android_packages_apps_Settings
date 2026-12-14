@@ -47,6 +47,7 @@ import android.content.Context
 import android.nfc.NfcAdapter
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.*
@@ -84,6 +85,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.android.settings.R
@@ -598,26 +600,36 @@ private fun TriggerConfigDialog(
         }
 
         Trigger.TYPE_INTERVAL -> {
-            var minutes by remember {
-                mutableIntStateOf((initial as? Trigger.Interval)?.intervalMinutes ?: 30)
+            var minutesText by remember {
+                mutableStateOf(((initial as? Trigger.Interval)?.intervalMinutes ?: 30).toString())
             }
+            val parsedMinutes = minutesText.toIntOrNull()
             AlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_interval)) },
                 text = {
                     Column {
                         OutlinedTextField(
-                            value = minutes.toString(),
-                            onValueChange = { minutes = it.toIntOrNull() ?: minutes },
+                            value = minutesText,
+                            onValueChange = { input ->
+                                if (input.all(Char::isDigit)) {
+                                    minutesText = input
+                                }
+                            },
                             label = { Text(stringResource(R.string.routines_minutes)) },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             singleLine = true,
                         )
                     }
                 },
                 confirmButton = {
-                    TextButton(onClick = {
-                        onConfirm(Trigger.Interval(minutes.coerceAtLeast(1)))
-                    }) { Text(confirmLabel) }
+                    TextButton(
+                        enabled = parsedMinutes != null && parsedMinutes >= 1,
+                        onClick = {
+                            val mins = parsedMinutes ?: return@TextButton
+                            onConfirm(Trigger.Interval(mins.coerceAtLeast(1)))
+                        },
+                    ) { Text(confirmLabel) }
                 },
                 dismissButton = {
                     TextButton(onClick = onDismiss) {
@@ -1399,24 +1411,34 @@ private fun ActionConfigDialog(
         }
 
         Action.TYPE_DELAY -> {
-            var seconds by remember {
-                mutableIntStateOf(((initial as? Action.Delay)?.durationMs?.div(1000))?.toInt() ?: 5)
+            var secondsText by remember {
+                mutableStateOf((((initial as? Action.Delay)?.durationMs?.div(1000))?.toInt() ?: 5).toString())
             }
+            val parsedSeconds = secondsText.toIntOrNull()
             AlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.routines_delay)) },
                 text = {
                     OutlinedTextField(
-                        value = seconds.toString(),
-                        onValueChange = { seconds = it.toIntOrNull() ?: seconds },
+                        value = secondsText,
+                        onValueChange = { input ->
+                            if (input.all(Char::isDigit)) {
+                                secondsText = input
+                            }
+                        },
                         label = { Text(stringResource(R.string.routines_seconds)) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = {
-                        onConfirm(Action.Delay(seconds.coerceAtLeast(1) * 1000L))
-                    }) { Text(confirmLabel) }
+                    TextButton(
+                        enabled = parsedSeconds != null && parsedSeconds >= 1,
+                        onClick = {
+                            val secs = parsedSeconds ?: return@TextButton
+                            onConfirm(Action.Delay(secs.coerceAtLeast(1) * 1000L))
+                        },
+                    ) { Text(confirmLabel) }
                 },
                 dismissButton = {
                     TextButton(onClick = onDismiss) {
