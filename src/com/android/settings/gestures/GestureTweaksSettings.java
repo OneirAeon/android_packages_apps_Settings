@@ -29,16 +29,16 @@ import androidx.preference.Preference;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.crdroid.settings.preferences.SystemSettingSwitchPreference;
+import com.crdroid.settings.ui.ExpressivePreferenceFragment;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @SearchIndexable
-public class GestureTweaksSettings extends SettingsPreferenceFragment
+public class GestureTweaksSettings extends ExpressivePreferenceFragment
         implements Preference.OnPreferenceChangeListener {
 
     private static final int ACTION_APP = 4;

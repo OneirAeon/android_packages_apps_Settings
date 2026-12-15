@@ -19,11 +19,12 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?android:attr/selectableItemBackground"
     android:gravity="center_vertical"
-    android:minHeight="?android:attr/listPreferredItemHeightSmall"
-    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
-    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd">
+    android:minHeight="60dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -31,7 +32,7 @@
         android:gravity="start|center_vertical"
         android:minWidth="40dp"
         android:orientation="horizontal"
-        android:paddingEnd="16dp"
+        android:paddingEnd="14dp"
         android:paddingTop="4dp"
         android:paddingBottom="4dp">
         <ImageView
@@ -45,25 +46,29 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:layout_marginEnd="10dp"
         android:orientation="vertical"
-        android:paddingTop="14dp"
-        android:paddingBottom="14dp">
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
 
         <TextView
             android:id="@+id/label"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="marquee"
-            android:fadingEdge="horizontal"
-            android:maxLines="2"
-            android:textAppearance="?android:attr/textAppearanceListItem" />
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="16.5sp"
+            android:textColor="?android:attr/textColorPrimary" />
 
         <TextView
             android:id="@+id/packageName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:textDirection="locale"
-            android:textAppearance="?android:attr/textAppearanceSmall"
+            android:textSize="13sp"
             android:textColor="?android:attr/textColorSecondary" />
     </LinearLayout>
 

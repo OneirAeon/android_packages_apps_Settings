@@ -44,6 +44,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.android.settings.R
+import com.crdroid.settings.ui.ExpressivePalette
 import com.google.android.material.appbar.AppBarLayout
 
 abstract class AppToggleListFragment : Fragment(R.layout.app_toggle_list_layout) {
@@ -92,6 +93,7 @@ abstract class AppToggleListFragment : Fragment(R.layout.app_toggle_list_layout)
             layoutManager = LinearLayoutManager(context)
             adapter = this@AppToggleListFragment.adapter
         }
+        ExpressivePalette.styleSegmentedList(view, recyclerView)
         refreshList()
     }
 
@@ -182,7 +184,9 @@ abstract class AppToggleListFragment : Fragment(R.layout.app_toggle_list_layout)
                     .thenBy { it.label.lowercase() }
             )
             .toList()
-        adapter.submitList(list)
+        adapter.submitList(list) {
+            recyclerView.invalidateItemDecorations()
+        }
     }
 
     private data class AppItem(
