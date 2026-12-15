@@ -225,6 +225,7 @@ public class SettingsGateway {
             "com.crdroid.settings.fragments.misc.IntegrityHub",
             "com.crdroid.settings.fragments.misc.PlayIntegritySettings",
             "com.crdroid.settings.fragments.misc.TrickyStoreSettings",
+            "com.crdroid.settings.fragments.misc.TrickyStoreTargetListFragment",
             "com.crdroid.settings.fragments.misc.GamePropsSettings",
             "com.crdroid.settings.fragments.misc.SensorBlock",
             "com.android.settings.security.HideDeveloperStatusSettings",
