@@ -33,6 +33,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.XmlRes;
 import androidx.fragment.app.DialogFragment;
@@ -53,6 +55,7 @@ import com.android.settingslib.CustomEditTextPreferenceCompat;
 import com.android.settingslib.core.instrumentation.Instrumentable;
 import com.android.settingslib.search.Indexable;
 import com.android.settingslib.widget.LayoutPreference;
+import com.android.settingslib.widget.SettingsThemeHelper;
 
 import com.crdroid.settings.preferences.CustomDialogPref;
 
@@ -153,6 +156,24 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         mPinnedHeaderFrameLayout = root.findViewById(R.id.pinned_header);
         mAppBarLayout = getActivity().findViewById(R.id.app_bar);
         return root;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        final Context context = getContext();
+        if (context != null && SettingsThemeHelper.isExpressiveTheme(context)) {
+            setDivider(null);
+            setDividerHeight(0);
+            final int bgColor = context.getColor(
+                    com.android.settingslib.widget.theme.R.color
+                            .settingslib_materialColorSurfaceContainer);
+            view.setBackgroundColor(bgColor);
+            final RecyclerView listView = getListView();
+            if (listView != null) {
+                listView.setBackgroundColor(bgColor);
+            }
+        }
     }
 
     @Override

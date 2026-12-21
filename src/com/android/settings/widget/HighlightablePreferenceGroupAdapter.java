@@ -31,8 +31,8 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
-import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.PreferenceViewHolder;
 import androidx.recyclerview.widget.RecyclerView;
@@ -40,10 +40,14 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
+import com.android.settingslib.widget.DrawableStateLayout;
+import com.android.settingslib.widget.GroupSectionDividerMixin;
+import com.android.settingslib.widget.SettingsPreferenceGroupAdapter;
+import com.android.settingslib.widget.SettingsThemeHelper;
 
 import com.google.android.material.appbar.AppBarLayout;
 
-public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter {
+public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroupAdapter {
 
     private static final String TAG = "HighlightableAdapter";
     @VisibleForTesting
@@ -119,17 +123,20 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter 
     @VisibleForTesting
     void updateBackground(PreferenceViewHolder holder, int position) {
         View v = holder.itemView;
+        final Preference item =
+                (position >= 0 && position < getItemCount()) ? getItem(position) : null;
         if (position == mHighlightPosition
-                && (mHighlightKey != null
-                && TextUtils.equals(mHighlightKey, getItem(position).getKey()))) {
+                && mHighlightKey != null
+                && item != null
+                && TextUtils.equals(mHighlightKey, item.getKey())) {
             // This position should be highlighted. If it's highlighted before - skip animation.
-            addHighlightBackground(holder, !mFadeInAnimated);
+            addHighlightBackground(holder, position, !mFadeInAnimated);
             if (v != null) {
                 v.requestAccessibilityFocus();
             }
         } else if (Boolean.TRUE.equals(v.getTag(R.id.preference_highlighted))) {
             // View with highlight is reused for a view that should not have highlight
-            removeHighlightBackground(holder, false /* animate */);
+            removeHighlightBackground(holder, position, false /* animate */);
         }
     }
 
@@ -216,13 +223,32 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter 
         final View v = holder.itemView;
         v.postDelayed(() -> {
             mHighlightPosition = RecyclerView.NO_POSITION;
-            removeHighlightBackground(holder, true /* animate */);
+            removeHighlightBackground(holder, holder.getBindingAdapterPosition(),
+                    true /* animate */);
         }, HIGHLIGHT_DURATION);
     }
 
-    private void addHighlightBackground(PreferenceViewHolder holder, boolean animate) {
+    private void addHighlightBackground(PreferenceViewHolder holder, int position, boolean animate) {
         final View v = holder.itemView;
         v.setTag(R.id.preference_highlighted, true);
+        final Context context = v.getContext();
+        if (context != null && SettingsThemeHelper.isExpressiveTheme(context)) {
+            final int highlightBgRes = getRoundCornerDrawableRes(position, false, true);
+            if (highlightBgRes != 0) {
+                if (!(v instanceof DrawableStateLayout)) {
+                    v.setClipToOutline(true);
+                }
+                v.setBackgroundResource(highlightBgRes);
+            } else {
+                v.setBackgroundColor(mHighlightColor);
+            }
+            if (animate) {
+                mFadeInAnimated = true;
+                holder.setIsRecyclable(false);
+            }
+            requestRemoveHighlightDelayed(holder);
+            return;
+        }
         if (!animate) {
             v.setBackgroundColor(mHighlightColor);
             Log.d(TAG, "AddHighlight: Not animation requested - setting highlight background");
@@ -245,8 +271,20 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter 
         requestRemoveHighlightDelayed(holder);
     }
 
-    private void removeHighlightBackground(PreferenceViewHolder holder, boolean animate) {
+    private void removeHighlightBackground(PreferenceViewHolder holder, int position,
+            boolean animate) {
         final View v = holder.itemView;
+        final Context context = v.getContext();
+        if (context != null && SettingsThemeHelper.isExpressiveTheme(context)) {
+            if (animate && !Boolean.TRUE.equals(v.getTag(R.id.preference_highlighted))) {
+                Log.d(TAG, "RemoveHighlight: Not highlighted - skipping");
+                return;
+            }
+            v.setTag(R.id.preference_highlighted, false);
+            restoreExpressiveBackground(holder, position);
+            holder.setIsRecyclable(true);
+            return;
+        }
         if (!animate) {
             v.setTag(R.id.preference_highlighted, false);
             v.setBackgroundResource(mNormalBackgroundRes);
@@ -279,5 +317,26 @@ public class HighlightablePreferenceGroupAdapter extends PreferenceGroupAdapter 
         });
         colorAnimation.start();
         Log.d(TAG, "Starting fade out animation");
+    }
+
+    private void restoreExpressiveBackground(PreferenceViewHolder holder, int position) {
+        final View v = holder.itemView;
+        final Preference item =
+                (position >= 0 && position < getItemCount()) ? getItem(position) : null;
+        if (v instanceof DrawableStateLayout && item != null && !isGroupDivider(item)) {
+            v.setBackgroundResource(
+                    com.android.settingslib.widget.theme.R.drawable
+                            .settingslib_round_background_stateful);
+            v.refreshDrawableState();
+            return;
+        }
+        final int normalBgRes = getRoundCornerDrawableRes(position, false, false);
+        if (normalBgRes != 0) {
+            v.setClipToOutline(true);
+            v.setBackgroundResource(normalBgRes);
+        } else if (!(item instanceof GroupSectionDividerMixin)) {
+            v.setClipToOutline(false);
+            v.setBackgroundResource(0);
+        }
     }
 }
