@@ -30,10 +30,13 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.fragment.app.Fragment;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.window.embedding.ActivityEmbeddingController;
@@ -52,6 +55,11 @@ import com.android.settings.widget.HomepagePreferenceLayoutHelper.HomepagePrefer
 import com.android.settingslib.core.instrumentation.Instrumentable;
 import com.android.settingslib.drawer.Tile;
 import com.android.settingslib.search.SearchIndexable;
+import com.android.settingslib.widget.SettingsThemeHelper;
+import com.android.settingslib.widget.SpacePreference;
+
+import com.crdroid.settings.ui.ExpressivePalette;
+import com.crdroid.settings.ui.ExpressivePreferenceFragment;
 
 @SearchIndexable(forTarget = MOBILE)
 public class TopLevelSettings extends DashboardFragment implements SplitLayoutListener,
@@ -60,10 +68,14 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     private static final String TAG = "TopLevelSettings";
     private static final String SAVED_HIGHLIGHT_MIXIN = "highlight_mixin";
     private static final String PREF_KEY_SUPPORT = "top_level_support";
+    /** Preference key for the highlighted crDroid x OneirAeon entry card. */
+    public static final String PREF_KEY_CRDROID = "top_level_crdroid";
 
     private boolean mIsEmbeddingActivityEnabled;
     private TopLevelHighlightMixin mHighlightMixin;
     private int mPaddingHorizontal;
+    private int mPaddingBottom;
+    private int mBadgeFallbackIndex;
     private boolean mScrollNeeded = true;
     private boolean mFirstStarted = true;
     private ActivityEmbeddingController mActivityEmbeddingController;
@@ -208,13 +220,99 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         super.onCreatePreferences(savedInstanceState, rootKey);
-        int tintColor = Utils.getHomepageIconColor(getContext());
+        mBadgeFallbackIndex = 0;
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        if (SettingsThemeHelper.isExpressiveTheme(context)) {
+            applyExpressiveHomepageStyling(context);
+            return;
+        }
+        int tintColor = Utils.getHomepageIconColor(context);
         iteratePreferences(preference -> {
             Drawable icon = preference.getIcon();
             if (icon != null) {
                 icon.setTint(tintColor);
             }
         });
+    }
+
+    private void applyExpressiveHomepageStyling(@NonNull Context context) {
+        final int highlightContainer = context.getColor(
+                com.android.settingslib.widget.theme.R.color.settingslib_materialColorPrimary);
+        final int highlightContent = context.getColor(
+                com.android.settingslib.widget.theme.R.color.settingslib_materialColorOnPrimary);
+        iteratePreferences(preference -> {
+            if (preference instanceof SpacePreference) {
+                return;
+            }
+            final String key = preference.getKey();
+            final Drawable icon = preference.getIcon();
+            if (TextUtils.equals(key, PREF_KEY_CRDROID)) {
+                preference.setLayoutResource(R.layout.top_level_crdroid_card);
+                if (icon != null
+                        && !(icon instanceof ExpressivePreferenceFragment.TonalIconBadgeDrawable)) {
+                    preference.setIcon(new ExpressivePreferenceFragment.TonalIconBadgeDrawable(
+                            context, icon, highlightContainer, highlightContent));
+                }
+                return;
+            }
+            if (icon != null
+                    && !(icon instanceof ExpressivePreferenceFragment.TonalIconBadgeDrawable)) {
+                preference.setIcon(
+                        wrapWithTonalBadge(context, key, icon, mBadgeFallbackIndex++));
+            }
+        });
+    }
+
+    private static Drawable wrapWithTonalBadge(@NonNull Context context, @Nullable String key,
+            @NonNull Drawable icon, int fallbackIndex) {
+        final ExpressivePalette.BadgeTone tone = getBadgeToneForKey(key, fallbackIndex);
+        return new ExpressivePreferenceFragment.TonalIconBadgeDrawable(
+                context,
+                icon,
+                ExpressivePalette.badgeContainer(context, tone),
+                ExpressivePalette.badgeContent(context, tone));
+    }
+
+    private static ExpressivePalette.BadgeTone getBadgeToneForKey(@Nullable String key,
+            int fallbackIndex) {
+        if (key == null) {
+            return ExpressivePalette.toneForIndex(fallbackIndex);
+        }
+        switch (key) {
+            case "top_level_network":
+            case "top_level_accessibility":
+            case "top_level_location":
+            case "top_level_about_device":
+                return ExpressivePalette.BadgeTone.BLUE;
+            case "top_level_connected_devices":
+            case "top_level_security":
+                return ExpressivePalette.BadgeTone.TEAL;
+            case "top_level_communal":
+            case "top_level_apps":
+            case "top_level_privacy":
+            case "top_level_system":
+                return ExpressivePalette.BadgeTone.INDIGO;
+            case "top_level_notifications":
+            case "top_level_accounts":
+                return ExpressivePalette.BadgeTone.AMBER;
+            case "top_level_battery":
+            case "top_level_safety_center":
+                return ExpressivePalette.BadgeTone.GREEN;
+            case "top_level_storage":
+            case "top_level_wallpaper":
+                return ExpressivePalette.BadgeTone.PURPLE;
+            case "top_level_sound":
+            case "top_level_emergency":
+                return ExpressivePalette.BadgeTone.PINK;
+            case "top_level_display":
+            case "top_level_support":
+                return ExpressivePalette.BadgeTone.PEACH;
+            default:
+                return ExpressivePalette.toneForIndex(fallbackIndex);
+        }
     }
 
     @Override
@@ -244,7 +342,14 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
             Bundle savedInstanceState) {
         RecyclerView recyclerView = super.onCreateRecyclerView(inflater, parent,
                 savedInstanceState);
-        recyclerView.setPadding(mPaddingHorizontal, 0, mPaddingHorizontal, 0);
+        final Context context = getContext();
+        if (context != null && SettingsThemeHelper.isExpressiveTheme(context)) {
+            mPaddingBottom = Math.round(24f * context.getResources().getDisplayMetrics().density);
+            recyclerView.setClipToPadding(false);
+        } else {
+            mPaddingBottom = 0;
+        }
+        recyclerView.setPadding(mPaddingHorizontal, 0, mPaddingHorizontal, mPaddingBottom);
         return recyclerView;
     }
 
@@ -253,12 +358,17 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         mPaddingHorizontal = padding;
         RecyclerView recyclerView = getListView();
         if (recyclerView != null) {
-            recyclerView.setPadding(padding, 0, padding, 0);
+            recyclerView.setPadding(padding, 0, padding, mPaddingBottom);
         }
     }
 
     /** Updates the preference internal paddings */
     public void updatePreferencePadding(boolean isTwoPane) {
+        final Context context = getContext();
+        if (context != null && SettingsThemeHelper.isExpressiveTheme(context)) {
+            // DrawableStateLinearLayout + settingslib_round_background_stateful manage spacing.
+            return;
+        }
         iteratePreferences(new PreferenceJob() {
             private int mIconPaddingStart;
             private int mTextPaddingStart;
@@ -339,7 +449,31 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
 
     @Override
     protected Preference createPreference(Tile tile) {
-        return new HomepagePreference(getPrefContext());
+        final Context prefContext = getPrefContext();
+        if (SettingsThemeHelper.isExpressiveTheme(prefContext)) {
+            return new TonalHomepagePreference(prefContext, mBadgeFallbackIndex++);
+        }
+        return new HomepagePreference(prefContext);
+    }
+
+    private static final class TonalHomepagePreference extends HomepagePreference {
+        private final int mToneIndex;
+
+        TonalHomepagePreference(@NonNull Context context, int toneIndex) {
+            super(context);
+            mToneIndex = toneIndex;
+        }
+
+        @Override
+        public void setIcon(@Nullable Drawable icon) {
+            final Context context = getContext();
+            if (icon != null && SettingsThemeHelper.isExpressiveTheme(context)
+                    && !(icon instanceof ExpressivePreferenceFragment.TonalIconBadgeDrawable)) {
+                super.setIcon(wrapWithTonalBadge(context, getKey(), icon, mToneIndex));
+                return;
+            }
+            super.setIcon(icon);
+        }
     }
 
     void reloadHighlightMenuKey() {
@@ -358,13 +492,21 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         }
 
         job.init();
-        int count = screen.getPreferenceCount();
+        iteratePreferenceGroup(screen, job);
+    }
+
+    private void iteratePreferenceGroup(@NonNull PreferenceGroup group, @NonNull PreferenceJob job) {
+        int count = group.getPreferenceCount();
         for (int i = 0; i < count; i++) {
-            Preference preference = screen.getPreference(i);
+            Preference preference = group.getPreference(i);
             if (preference == null) {
                 break;
             }
-            job.doForEach(preference);
+            if (preference instanceof PreferenceGroup) {
+                iteratePreferenceGroup((PreferenceGroup) preference, job);
+            } else {
+                job.doForEach(preference);
+            }
         }
     }
 

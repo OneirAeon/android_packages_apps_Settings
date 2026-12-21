@@ -26,8 +26,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.VisibleForTesting;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
-import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceViewHolder;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.window.embedding.ActivityEmbeddingController;
@@ -35,12 +35,19 @@ import androidx.window.embedding.ActivityEmbeddingController;
 import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.homepage.SettingsHomepageActivity;
+import com.android.settings.homepage.TopLevelSettings;
+import com.android.settingslib.widget.DrawableStateLayout;
+import com.android.settingslib.widget.GroupSectionDividerMixin;
+import com.android.settingslib.widget.SettingsPreferenceGroupAdapter;
+import com.android.settingslib.widget.SettingsThemeHelper;
+
+import com.crdroid.settings.ui.ExpressivePreferenceFragment;
 
 /**
  *  Adapter for highlighting top level preferences
  */
-public class HighlightableTopLevelPreferenceAdapter extends PreferenceGroupAdapter implements
-        SettingsHomepageActivity.HomepageLoadedListener {
+public class HighlightableTopLevelPreferenceAdapter extends SettingsPreferenceGroupAdapter
+        implements SettingsHomepageActivity.HomepageLoadedListener {
 
     private static final String TAG = "HighlightableTopLevelAdapter";
 
@@ -56,6 +63,7 @@ public class HighlightableTopLevelPreferenceAdapter extends PreferenceGroupAdapt
     private final int mSummaryColorHighlight;
     private final int mIconColorNormal;
     private final int mIconColorHighlight;
+    private final boolean mIsExpressive;
 
     private final SettingsHomepageActivity mHomepageActivity;
     private final RecyclerView mRecyclerView;
@@ -84,6 +92,7 @@ public class HighlightableTopLevelPreferenceAdapter extends PreferenceGroupAdapt
         mSummaryColorHighlight = context.getColor(R.color.accent_select_secondary_text);
         mIconColorNormal = Utils.getHomepageIconColor(context);
         mIconColorHighlight = Utils.getHomepageIconColorHighlight(context);
+        mIsExpressive = SettingsThemeHelper.isExpressiveTheme(context);
     }
 
     @Override
@@ -95,18 +104,29 @@ public class HighlightableTopLevelPreferenceAdapter extends PreferenceGroupAdapt
 
     @VisibleForTesting
     void updateBackground(PreferenceViewHolder holder, int position) {
+        if (position < 0 || position >= getItemCount()) {
+            return;
+        }
+        final Preference item = getItem(position);
+        if (item == null || isGroupDivider(item)) {
+            return;
+        }
+        if (mIsExpressive && TextUtils.equals(item.getKey(), TopLevelSettings.PREF_KEY_CRDROID)) {
+            // Preserve the dedicated crDroid x OneirAeon highlight card background and colors.
+            return;
+        }
         if (!isHighlightNeeded()) {
-            removeHighlightBackground(holder);
+            removeHighlightBackground(holder, position);
             return;
         }
 
         if (position == mHighlightPosition
                 && mHighlightKey != null
-                && TextUtils.equals(mHighlightKey, getItem(position).getKey())) {
+                && TextUtils.equals(mHighlightKey, item.getKey())) {
             // This position should be highlighted.
-            addHighlightBackground(holder);
+            addHighlightBackground(holder, position);
         } else {
-            removeHighlightBackground(holder);
+            removeHighlightBackground(holder, position);
         }
     }
 
@@ -221,31 +241,71 @@ public class HighlightableTopLevelPreferenceAdapter extends PreferenceGroupAdapt
             // De-highlight the existing preference view holder at an early stage
             final PreferenceViewHolder holder = mViewHolders.get(position);
             if (holder != null) {
-                removeHighlightBackground(holder);
+                removeHighlightBackground(holder, position);
             }
             notifyItemChanged(position);
         }
     }
 
-    private void addHighlightBackground(PreferenceViewHolder holder) {
+    private void addHighlightBackground(PreferenceViewHolder holder, int position) {
         final View v = holder.itemView;
-        v.setBackgroundResource(RES_HIGHLIGHTED_BACKGROUND);
-        ((TextView) v.findViewById(android.R.id.title)).setTextColor(mTitleColorHighlight);
-        ((TextView) v.findViewById(android.R.id.summary)).setTextColor(mSummaryColorHighlight);
-        final Drawable drawable = ((ImageView) v.findViewById(android.R.id.icon)).getDrawable();
-        if (drawable != null) {
-            drawable.setTint(mIconColorHighlight);
+        if (mIsExpressive) {
+            final int selectedBgRes = getRoundCornerDrawableRes(position, true, false);
+            if (selectedBgRes != 0) {
+                if (!(v instanceof DrawableStateLayout)) {
+                    v.setClipToOutline(true);
+                }
+                v.setBackgroundResource(selectedBgRes);
+            } else {
+                v.setBackgroundResource(RES_HIGHLIGHTED_BACKGROUND);
+            }
+        } else {
+            v.setBackgroundResource(RES_HIGHLIGHTED_BACKGROUND);
         }
+        applyItemColors(v, mTitleColorHighlight, mSummaryColorHighlight, mIconColorHighlight);
     }
 
-    private void removeHighlightBackground(PreferenceViewHolder holder) {
+    private void removeHighlightBackground(PreferenceViewHolder holder, int position) {
         final View v = holder.itemView;
-        v.setBackgroundResource(RES_NORMAL_BACKGROUND);
-        ((TextView) v.findViewById(android.R.id.title)).setTextColor(mTitleColorNormal);
-        ((TextView) v.findViewById(android.R.id.summary)).setTextColor(mSummaryColorNormal);
-        final Drawable drawable = ((ImageView) v.findViewById(android.R.id.icon)).getDrawable();
-        if (drawable != null) {
-            drawable.setTint(mIconColorNormal);
+        if (mIsExpressive) {
+            final Preference item =
+                    (position >= 0 && position < getItemCount()) ? getItem(position) : null;
+            if (v instanceof DrawableStateLayout && item != null && !isGroupDivider(item)) {
+                v.setBackgroundResource(
+                        com.android.settingslib.widget.theme.R.drawable
+                                .settingslib_round_background_stateful);
+                v.refreshDrawableState();
+            } else {
+                final int normalBgRes = getRoundCornerDrawableRes(position, false, false);
+                if (normalBgRes != 0) {
+                    v.setClipToOutline(true);
+                    v.setBackgroundResource(normalBgRes);
+                } else if (!(item instanceof GroupSectionDividerMixin)) {
+                    v.setClipToOutline(false);
+                    v.setBackgroundResource(0);
+                }
+            }
+        } else {
+            v.setBackgroundResource(RES_NORMAL_BACKGROUND);
+        }
+        applyItemColors(v, mTitleColorNormal, mSummaryColorNormal, mIconColorNormal);
+    }
+
+    private static void applyItemColors(View root, int titleColor, int summaryColor,
+            int iconColor) {
+        final TextView title = root.findViewById(android.R.id.title);
+        if (title != null) {
+            title.setTextColor(titleColor);
+        }
+        final TextView summary = root.findViewById(android.R.id.summary);
+        if (summary != null) {
+            summary.setTextColor(summaryColor);
+        }
+        final ImageView iconView = root.findViewById(android.R.id.icon);
+        final Drawable drawable = iconView != null ? iconView.getDrawable() : null;
+        if (drawable != null
+                && !(drawable instanceof ExpressivePreferenceFragment.TonalIconBadgeDrawable)) {
+            drawable.setTint(iconColor);
         }
     }
 
