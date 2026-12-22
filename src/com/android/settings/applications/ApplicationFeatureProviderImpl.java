@@ -16,8 +16,6 @@
 
 package com.android.settings.applications;
 
-import static android.webkit.Flags.updateServiceV2;
-
 import android.Manifest;
 import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
@@ -26,6 +24,7 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.ComponentInfo;
 import android.content.pm.IPackageManager;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ProviderInfo;
 import android.content.pm.ResolveInfo;
@@ -184,12 +183,16 @@ public class ApplicationFeatureProviderImpl implements ApplicationFeatureProvide
             keepEnabledPackages.add(euicc.packageName);
         }
 
-        // Keep WebView default package enabled.
-        if (updateServiceV2()) {
-            String packageName = mWebViewUpdateServiceWrapper.getDefaultWebViewPackageName();
-            if (packageName != null) {
-                keepEnabledPackages.add(packageName);
-            }
+        // Keep default and active WebView packages enabled across all users/profiles.
+        // Disabling a WebView provider in any user (including clone profile) causes
+        // WebViewUpdateServiceImpl to report no valid WebView package system-wide.
+        final String defaultWebView = mWebViewUpdateServiceWrapper.getDefaultWebViewPackageName();
+        if (defaultWebView != null) {
+            keepEnabledPackages.add(defaultWebView);
+        }
+        final PackageInfo currentWebView = mWebViewUpdateServiceWrapper.getCurrentWebViewPackage();
+        if (currentWebView != null && currentWebView.packageName != null) {
+            keepEnabledPackages.add(currentWebView.packageName);
         }
 
         keepEnabledPackages.addAll(getEnabledPackageAllowlist());
