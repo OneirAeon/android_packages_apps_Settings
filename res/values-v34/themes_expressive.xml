@@ -47,8 +47,9 @@
 
         <item name="preferenceBackgroundColor">@drawable/preference_background</item>
 
-        <!-- For AndroidX AlertDialog -->
-        <item name="alertDialogTheme">@style/Theme.AlertDialog</item>
+        <!-- For AndroidX & framework AlertDialog -->
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
 
         <item name="*android:lockPatternStyle">@style/LockPatternStyle</item>
 
@@ -96,5 +97,14 @@
         <item name="android:colorBackground">@color/settingslib_materialColorSurfaceContainer</item>
         <item name="android:navigationBarColor">@color/settingslib_materialColorSurfaceContainer</item>
         <item name="android:statusBarColor">@color/settingslib_materialColorSurfaceContainer</item>
+    </style>
+
+    <style name="Theme.CollapsingToolbar.Settings" parent="@style/Theme.MaterialComponents.DayNight">
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorPrimary">@color/settingslib_materialColorSurfaceContainer</item>
+        <item name="colorAccent">@color/settingslib_materialColorPrimary</item>
+        <item name="android:colorBackground">@color/settingslib_materialColorSurfaceContainer</item>
+        <item name="android:homeAsUpIndicator">@drawable/settingslib_expressive_icon_back</item>
+        <item name="homeAsUpIndicator">@drawable/settingslib_expressive_icon_back</item>
     </style>
 </resources>
