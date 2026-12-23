@@ -18,14 +18,16 @@
     android:gravity="center"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingTop="8dp">
+    android:minHeight="200dp"
+    android:paddingTop="28dp"
+    android:paddingBottom="28dp">
 
     <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="160dp"
+        android:layout_height="140dp"
         android:layout_gravity="center"
         android:src="@drawable/crdroid"
         android:adjustViewBounds="true"
-        android:scaleType="centerInside" />
+        android:scaleType="fitCenter" />
 
 </LinearLayout>

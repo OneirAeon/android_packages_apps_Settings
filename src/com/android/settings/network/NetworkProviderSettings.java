@@ -1545,7 +1545,12 @@ public class NetworkProviderSettings extends RestrictedSettingsFragment
     }
 
     boolean getDataEnabled() {
-        return getContext().getSystemService(TelephonyManager.class).getDataEnabled(mSubId);
+        final Context context = getContext();
+        if (context == null) {
+            return false;
+        }
+        final TelephonyManager tm = context.getSystemService(TelephonyManager.class);
+        return tm != null && tm.getDataEnabled(mSubId);
     }
 
     /**

@@ -23,9 +23,12 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
+import com.android.settingslib.widget.GroupSectionDividerMixin;
+import com.android.settingslib.widget.NormalPaddingMixin;
 
 /** Card shown at the top of About phone; all values come live from the running system. */
-public class AboutCardPreference extends Preference {
+public class AboutCardPreference extends Preference
+        implements GroupSectionDividerMixin, NormalPaddingMixin {
 
     public AboutCardPreference(Context context) {
         super(context);

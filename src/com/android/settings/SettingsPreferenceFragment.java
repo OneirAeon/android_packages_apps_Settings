@@ -163,14 +163,14 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         super.onViewCreated(view, savedInstanceState);
         final Context context = getContext();
         if (context != null && SettingsThemeHelper.isExpressiveTheme(context)) {
-            setDivider(null);
-            setDividerHeight(0);
             final int bgColor = context.getColor(
                     com.android.settingslib.widget.theme.R.color
                             .settingslib_materialColorSurfaceContainer);
             view.setBackgroundColor(bgColor);
             final RecyclerView listView = getListView();
             if (listView != null) {
+                setDivider(null);
+                setDividerHeight(0);
                 listView.setBackgroundColor(bgColor);
             }
         }
