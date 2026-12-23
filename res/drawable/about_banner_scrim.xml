@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Keeps white banner text readable over bright wallpapers. -->
+<!-- Diagonal dark scrim keeps hero text crisp over bright blurred wallpapers. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <gradient
-        android:angle="270"
-        android:startColor="#26000000"
-        android:endColor="#A6000000" />
+        android:angle="45"
+        android:startColor="#CC0A0C12"
+        android:centerColor="#5C0A0C12"
+        android:endColor="#240A0C12" />
 </shape>

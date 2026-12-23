@@ -16,7 +16,9 @@
 -->
 <resources>
     <string name="about_card_device_name">Nama perangkat</string>
+    <string name="about_card_device">Perangkat</string>
     <string name="about_card_storage">Penyimpanan</string>
+    <string name="about_card_storage_of">dari %1$s</string>
     <string name="about_card_processor">Processor</string>
     <string name="about_card_battery">Baterai</string>
     <string name="about_card_ram">RAM</string>

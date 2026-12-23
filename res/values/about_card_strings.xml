@@ -16,7 +16,9 @@
 -->
 <resources>
     <string name="about_card_device_name">Device name</string>
+    <string name="about_card_device">Device</string>
     <string name="about_card_storage">Storage</string>
+    <string name="about_card_storage_of">of %1$s</string>
     <string name="about_card_processor">Processor</string>
     <string name="about_card_battery">Battery</string>
     <string name="about_card_ram">RAM</string>

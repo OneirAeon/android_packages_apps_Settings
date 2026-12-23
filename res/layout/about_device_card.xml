@@ -15,195 +15,524 @@
      limitations under the License.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:orientation="vertical"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"
     android:paddingTop="8dp"
-    android:paddingBottom="8dp">
+    android:paddingBottom="4dp">
 
-    <!-- Background is set in code (gradient fallback + rounded outline for clipToOutline). -->
-    <FrameLayout
-        android:id="@+id/about_banner"
+    <!-- Row 1: Asymmetric Bento Split (7:5) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:clipToOutline="true">
+        android:layout_height="wrap_content">
 
-        <ImageView
-            android:id="@+id/about_banner_img"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:contentDescription="@null"
-            android:visibility="gone" />
-
-        <View
-            android:id="@+id/about_banner_scrim"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/about_banner_scrim"
-            android:visibility="gone" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingTop="18dp"
-            android:paddingBottom="18dp"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <TextView
-                android:id="@+id/about_brand_sub"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:textSize="15sp"
-                android:textColor="#FFFFFFFF"
-                android:shadowColor="#66000000"
-                android:shadowRadius="6"
-                android:text="POCO F3" />
-
-            <TextView
-                android:id="@+id/about_brand"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:maxLines="1"
-                android:ellipsize="end"
-                android:textSize="34sp"
-                android:textStyle="bold"
-                android:textColor="#FFFFFFFF"
-                android:shadowColor="#66000000"
-                android:shadowRadius="8"
-                android:text="crDroid" />
-
-            <TextView
-                android:id="@+id/about_brand_ver"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:gravity="center"
-                android:textSize="16sp"
-                android:textColor="#F2FFFFFF"
-                android:shadowColor="#66000000"
-                android:shadowRadius="6"
-                android:text="10.14" />
-
-            <TextView
-                android:id="@+id/about_brand_note"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center"
-                android:textSize="14sp"
-                android:textColor="#D9FFFFFF"
-                android:shadowColor="#66000000"
-                android:shadowRadius="6"
-                android:text="Android 14" />
-        </LinearLayout>
-    </FrameLayout>
-
-    <!-- Adaptive row height with 116dp floor so both tiles match height even at large font scales. -->
-    <LinearLayout
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="116dp"
-        android:baselineAligned="false"
-        android:layout_marginTop="10dp">
-
-        <LinearLayout
-            android:id="@+id/about_tile_a"
-            android:orientation="vertical"
+        <!-- Left tall blurred-wallpaper hero card (opens Android version on click) -->
+        <FrameLayout
+            android:id="@+id/about_banner"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:minHeight="116dp"
-            android:layout_weight="1"
-            android:padding="18dp">
+            android:layout_height="wrap_content"
+            android:minHeight="214dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:contentDescription="@string/firmware_version"
+            android:clipToOutline="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/about_right_col"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_weight="7"
+            android:layout_marginEnd="8dp">
 
             <ImageView
-                android:id="@+id/about_tile_a_logo"
+                android:id="@+id/about_banner_img"
                 android:layout_width="match_parent"
-                android:layout_height="18dp"
-                android:scaleType="fitStart"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:scaleX="1.15"
+                android:scaleY="1.15"
                 android:contentDescription="@null"
                 android:visibility="gone" />
 
-            <TextView
-                android:id="@+id/about_tile_a_label"
+            <View
+                android:id="@+id/about_banner_scrim"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:scrollbars="none"
-                android:textColor="?android:attr/textColorSecondary"
-                android:text="@string/about_card_device_name" />
+                android:layout_height="match_parent"
+                android:background="@drawable/about_banner_scrim"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:minHeight="214dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="top">
+
+                    <ImageView
+                        android:id="@+id/about_hero_logo"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:src="@drawable/ic_about_crdroid_eye"
+                        android:alpha="0.95"
+                        android:contentDescription="@null" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:id="@+id/about_variant_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/about_variant_badge_bg"
+                        android:paddingStart="9dp"
+                        android:paddingEnd="9dp"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.04"
+                        android:textColor="#FFFFFFFF"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/about_brand_sub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="12sp"
+                    android:textColor="#D9FFFFFF"
+                    android:shadowColor="#66000000"
+                    android:shadowRadius="4"
+                    android:text="OneirAeon" />
+
+                <TextView
+                    android:id="@+id/about_brand"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="-0.02"
+                    android:includeFontPadding="false"
+                    android:textColor="#FFFFFFFF"
+                    android:shadowColor="#66000000"
+                    android:shadowRadius="6"
+                    android:text="crDroid" />
+
+                <TextView
+                    android:id="@+id/about_brand_ver"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#E6FFFFFF"
+                    android:shadowColor="#66000000"
+                    android:shadowRadius="4"
+                    android:text="v10.14" />
+
+                <TextView
+                    android:id="@+id/about_brand_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="12sp"
+                    android:textColor="#BFFFFFFF"
+                    android:shadowColor="#66000000"
+                    android:shadowRadius="4"
+                    android:text="Android 14" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Right stacked column (Device + Storage ring gauge) -->
+        <LinearLayout
+            android:id="@+id/about_right_col"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:orientation="vertical"
+            app:layout_constraintStart_toEndOf="@id/about_banner"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/about_banner"
+            app:layout_constraintBottom_toBottomOf="@id/about_banner"
+            app:layout_constraintHorizontal_weight="5">
+
+            <!-- Device tile -->
+            <LinearLayout
+                android:id="@+id/about_tile_device"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="13dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:textSize="12sp"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:text="@string/about_card_device" />
+
+                    <ImageView
+                        android:id="@+id/about_tile_device_logo"
+                        android:layout_width="22dp"
+                        android:layout_height="14dp"
+                        android:scaleType="fitCenter"
+                        android:contentDescription="@null"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/about_tile_device_val"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:text="—" />
+
+                <TextView
+                    android:id="@+id/about_tile_device_code"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:fontFamily="monospace"
+                    android:textSize="11sp"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:text="—" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="8dp" />
+
+            <!-- Storage tile with circular ring gauge -->
+            <LinearLayout
+                android:id="@+id/about_tile_storage"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="13dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="top">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:maxLines="1"
+                        android:ellipsize="end"
+                        android:textSize="12sp"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:text="@string/about_card_storage" />
+
+                    <com.android.settings.deviceinfo.aboutphone.StorageRingView
+                        android:id="@+id/about_storage_ring"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp" />
+                </LinearLayout>
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/about_tile_storage_used"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:text="—" />
+
+                <TextView
+                    android:id="@+id/about_tile_storage_total"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textSize="11sp"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:text="—" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Row 2: Full-width Processor strip -->
+    <LinearLayout
+        android:id="@+id/about_strip_soc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:text="@string/about_card_processor" />
+
+        <TextView
+            android:id="@+id/about_val_soc"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:gravity="end"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
+            android:text="—" />
+    </LinearLayout>
+
+    <!-- Row 3a: RAM & Battery -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/about_tile_ram"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="11dp"
+            android:paddingBottom="11dp">
 
             <TextView
-                android:id="@+id/about_tile_a_val"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="?android:attr/textColorSecondary"
+                android:text="@string/about_card_ram" />
+
+            <TextView
+                android:id="@+id/about_val_ram"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textSize="16sp"
+                android:layout_marginTop="3dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textSize="13sp"
                 android:textStyle="bold"
-                android:scrollbars="none"
+                android:fontFeatureSettings="tnum"
                 android:textColor="?android:attr/textColorPrimary"
                 android:text="—" />
         </LinearLayout>
 
+        <Space
+            android:layout_width="8dp"
+            android:layout_height="0dp" />
+
         <LinearLayout
-            android:id="@+id/about_tile_b"
-            android:orientation="vertical"
+            android:id="@+id/about_tile_battery"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:minHeight="116dp"
             android:layout_weight="1"
-            android:layout_marginStart="10dp"
-            android:padding="18dp">
-
-            <ProgressBar
-                android:id="@+id/about_tile_b_bar"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="6dp"
-                android:max="1000"
-                android:progress="140" />
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="11dp"
+            android:paddingBottom="11dp">
 
             <TextView
-                android:id="@+id/about_tile_b_label"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                android:scrollbars="none"
+                android:textSize="12sp"
                 android:textColor="?android:attr/textColorSecondary"
-                android:text="@string/about_card_storage" />
+                android:text="@string/about_card_battery" />
 
             <TextView
-                android:id="@+id/about_tile_b_val"
+                android:id="@+id/about_val_battery"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textSize="16sp"
+                android:layout_marginTop="3dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textSize="13sp"
                 android:textStyle="bold"
-                android:scrollbars="none"
+                android:fontFeatureSettings="tnum"
                 android:textColor="?android:attr/textColorPrimary"
                 android:text="—" />
         </LinearLayout>
     </LinearLayout>
 
+    <!-- Row 3b: Display & Camera -->
     <LinearLayout
-        android:id="@+id/about_rows"
-        android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp" />
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <LinearLayout
+            android:id="@+id/about_tile_display"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="11dp"
+            android:paddingBottom="11dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="?android:attr/textColorSecondary"
+                android:text="@string/about_card_display" />
+
+            <TextView
+                android:id="@+id/about_val_display"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:fontFeatureSettings="tnum"
+                android:textColor="?android:attr/textColorPrimary"
+                android:text="—" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="8dp"
+            android:layout_height="0dp" />
+
+        <LinearLayout
+            android:id="@+id/about_tile_camera"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="11dp"
+            android:paddingBottom="11dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:textColor="?android:attr/textColorSecondary"
+                android:text="@string/about_card_camera" />
+
+            <TextView
+                android:id="@+id/about_val_camera"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="?android:attr/textColorPrimary"
+                android:text="—" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Row 4: Kernel pill -->
+    <LinearLayout
+        android:id="@+id/about_pill_kernel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="9dp"
+        android:paddingBottom="9dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.8"
+            android:textSize="12sp"
+            android:textColor="?android:attr/textColorPrimary"
+            android:text="@string/about_card_kernel" />
+
+        <TextView
+            android:id="@+id/about_val_kernel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:gravity="end"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
+            android:text="—" />
+    </LinearLayout>
+
 </LinearLayout>
