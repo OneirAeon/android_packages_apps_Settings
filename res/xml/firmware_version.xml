@@ -22,8 +22,7 @@
     settings:keywords="@string/keywords_android_version">
 
     <!-- crDroid logo -->
-    <com.android.settingslib.widget.LayoutPreference
-        android:layout="@layout/crdroid_logo"
+    <com.android.settings.deviceinfo.firmwareversion.LogoPreference
         android:key="crdroid_logo"
         android:selectable="false" />
 
