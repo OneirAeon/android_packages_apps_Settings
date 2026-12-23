@@ -33,8 +33,7 @@
         <FrameLayout
             android:id="@+id/about_banner"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:minHeight="214dp"
+            android:layout_height="220dp"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
@@ -67,7 +66,6 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:minHeight="214dp"
                 android:orientation="vertical"
                 android:padding="16dp">
 
@@ -356,9 +354,11 @@
         <LinearLayout
             android:id="@+id/about_tile_ram"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="62dp"
             android:layout_weight="1"
             android:orientation="vertical"
+            android:gravity="center_vertical"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:paddingTop="11dp"
@@ -392,9 +392,11 @@
         <LinearLayout
             android:id="@+id/about_tile_battery"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="62dp"
             android:layout_weight="1"
             android:orientation="vertical"
+            android:gravity="center_vertical"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:paddingTop="11dp"
@@ -433,9 +435,11 @@
         <LinearLayout
             android:id="@+id/about_tile_display"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="62dp"
             android:layout_weight="1"
             android:orientation="vertical"
+            android:gravity="center_vertical"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:paddingTop="11dp"
@@ -469,9 +473,11 @@
         <LinearLayout
             android:id="@+id/about_tile_camera"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="62dp"
             android:layout_weight="1"
             android:orientation="vertical"
+            android:gravity="center_vertical"
             android:paddingStart="14dp"
             android:paddingEnd="14dp"
             android:paddingTop="11dp"
